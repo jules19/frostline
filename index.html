@@ -1,4 +1,11 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Frostline • Jamie Fay</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name=theme-color content="#0b1932">
+<meta name=apple-mobile-web-app-capable content=yes>
+<meta name=mobile-web-app-capable content=yes>
+<meta name=apple-mobile-web-app-title content=Frostline>
+<meta name=apple-mobile-web-app-status-bar-style content=black-translucent>
+<link rel=manifest href="./app.webmanifest">
+<link rel=apple-touch-icon sizes=180x180 href="./apple-touch-icon.png">
+<link rel=icon type=image/png href="./icon-192.png"><title>Frostline • Jamie Fay</title>
 <style>
 /*Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
 
@@ -507,20 +514,76 @@ dialog #tag{flex-shrink:0}
  #actions button{padding:5px 6px}
 }
 </style>
-<section id=opening aria-label="Frostline Christmas edition">
+<style>#weather{display:grid;gap:1px;min-width:100px;align-content:center;justify-items:center;height:42px;background:linear-gradient(120deg,#203c66,#142d50);border:1px solid #4c82af;border-radius:5px;box-shadow:none;color:#abf6ff;font:15px c;padding:2px 7px}
+#weather small{font:11px b;color:#e0edff;letter-spacing:.5px}
+#weather:hover{border-color:#96ebff}
+#forecast{display:grid;gap:5px;margin-top:12px}
+#forecast div{display:grid;align-items:center;grid-template-columns:90px 1fr;padding:8px 10px;gap:10px;background:#0d1d35;border-radius:4px;color:#dceafa;font-size:15px}
+#forecast div:first-child{background:#254871}
+#forecast b{font:14px c}
+#field{position:relative;flex:none}
+#flurry{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#flurry:is(.heavy,.light)::after,#flurry.heavy::before{content:'';position:absolute;inset:-100px;background:radial-gradient(circle at 14px 29px,#fffd 1px,transparent 2px),radial-gradient(circle at 51px 67px,#fffa 1px,transparent 2px),radial-gradient(circle at 75px 17px,#ffff 1px,transparent 2px);background-size:94px 90px;animation:snowfall 2.7s linear infinite}
+#flurry.heavy{background:#95cfff12}
+#flurry.heavy::after{animation-duration:1s}
+#flurry.heavy::before{animation-duration:1.4s;animation-delay:-.4s;opacity:.7}
+@keyframes snowfall{to{transform:translate(-94px,90px)}}
+@media(prefers-reduced-motion:reduce){#flurry::after,#flurry::before{animation:none!important}}
+@media(max-width:990px),(max-height:540px){
+ #weather{height:35px;font-size:13px;min-width:80px;padding:1px 4px}
+ #weather small{font-size:10px}
+ #coord{display:none}
+ .bar{gap:6px;font-size:13px}
+ #hint{line-height:1.12}
+}
+@media(max-width:360px){.bar{font-size:12px}.bar #weather{min-width:76px}}
+</style><style>:root{--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--cw:calc(100vw - var(--l) - var(--r));--ch:calc(100dvh - var(--top) - var(--bottom))}
+body{padding:var(--top) var(--r) var(--bottom) var(--l);grid-template-columns:minmax(0,1fr);min-height:100dvh}
+#opening{min-height:var(--ch);padding-block:10px}
+main{max-width:calc(var(--cw) - 10px)}
+dialog{max-height:calc(var(--ch) - 14px);max-width:calc(var(--cw) - 12px);inset:var(--top) var(--r) var(--bottom) var(--l)}
+#installTools{height:40px;margin:10px 0 0;gap:7px;border:0;background:#0b1932cc;box-shadow:none;color:#d0e6fa;font-size:15px;padding:4px 13px}
+#installTools svg{width:17px;height:17px}
+#installTools:hover{color:#81edff}
+#availability{font:15px c;color:#ffcf64;display:flex;align-items:center;gap:8px;background:#10203c;margin-top:9px;padding:10px;border-radius:5px}
+#availability.ready{color:#75e7ca}
+#availability:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+#transfer{display:flex;gap:8px}
+#transfer button{font-size:16px;background:#244876}
+#copy .note{font-size:14px;color:#abc1dd}
+@media(max-height:740px) and (orientation:portrait){
+ #hero{width:min(92vw,57svh)}
+ #opening h1{font-size:min(15vw,12svh)}
+ #opening p{margin-bottom:12px}
+ #begin,#familyBtn,#portBtn{padding:7px;min-height:40px}
+ #familyBtn{margin-top:11px}
+ #installTools{margin-top:4px}
+}
+@media(max-width:500px) and (orientation:portrait){main{padding-bottom:8px}}
+@media(orientation:landscape) and (max-height:540px){
+ main{--field:min(calc((var(--ch) - 59px)*1.55555),calc(var(--cw) - 198px));height:var(--ch)}
+ #opening{grid-template-rows:repeat(6,auto);padding:3px 8px;gap:1px 10px}
+ #opening h1{font-size:min(calc(var(--cw)*.081),14dvh)}
+ #hero{width:min(calc(var(--cw)*.44),70dvh);grid-row:3/7}
+ #opening h2{font-size:calc(var(--cw)*.036)}
+ #opening p{margin:1px 0}
+ #opening #begin,#opening #familyBtn,#opening #portBtn{margin:3px 0;min-width:0;width:min(calc(var(--cw)*.44),285px)}
+ #installTools{grid-column:2;grid-row:6;margin:1px 0;height:35px}
+}
+</style><section id=opening aria-label="Frostline Christmas edition">
 <div id=flakes aria-hidden=true></div>
 <small class=gold>Christmas edition</small>
 <h1>FROST<span>LINE</span></h1>
 <canvas width=144 height=62 id=hero role=img aria-label="Jamie in his blue winter uniform and red scarf among snowy pines"></canvas>
 <h2>Merry Christmas, Jamie!</h2>
 <p>I made this little adventure for you, with love.</p>
-<button class=primary id=begin>Start campaign</button><button id=familyBtn onclick="lobby()">Pass &amp; play · Jamie vs Dad</button><button id=portBtn onclick="harbourMenu()">Frost Harbour · Solo battle</button>
+<button class=primary id=begin>Start campaign</button><button id=familyBtn onclick="lobby()">Pass &amp; play · Jamie vs Dad</button><button id=portBtn onclick="harbourMenu()">Frost Harbour · Solo battle</button><button id=installTools onclick="appOptions()">Install &amp; saves</button>
 </section>
 <main hidden>
 
 <header><div class=title><canvas id=mark width=36 height=26 style="max-width:72px;width:min(10vw,72px)"></canvas><h1>FROST<span>LINE</span></h1></div>
 <div class=tools><button id=supply class=gold title="Supplies and repairs" aria-label="Supplies and repairs" onclick="roster()" hidden></button><button onclick="manual()" aria-label="Field manual" id=help></button><button title="Restart or select mission" aria-label="Restart or select mission" onclick="restart()" id=reset></button><button title="Full screen" aria-label="Full screen" onclick="fullscreen()" id=full></button></div></header>
-<div class=layout><section class="board box"><canvas id=map width=448 height=288 aria-label="Battlefield. Select blue troops to move or attack."></canvas><div class=bar><span id=signal></span><span id=hint></span><div id=tip hidden><button id=learn onclick="dismissTip();powerDetails()">Tap Blizzard Strike under Jamie for a one-turn boost.</button><button aria-label="Dismiss tip" onclick="dismissTip()">×</button></div><span id=coord></span></div></section>
+<div class=layout><section class="board box"><div id=field><canvas id=map width=448 height=288 aria-label="Battlefield. Select blue troops to move or attack."></canvas><div id=flurry></div></div><div class=bar><button id=weather hidden onclick="bulletin()"></button><span id=signal></span><span id=hint></span><div id=tip hidden><button id=learn onclick="dismissTip();powerDetails()">Tap Blizzard Strike under Jamie for a one-turn boost.</button><button aria-label="Dismiss tip" onclick="dismissTip()">×</button></div><span id=coord></span></div></section>
 <aside><div class=sideScroll><section class="box who"><canvas id=face width=32 height=32></canvas><div><small class=cyan>Commander</small><h2>Jamie Fay</h2></div>
 <button id=power onclick="powerDetails()"><span>❄ Blizzard Strike</span><strong id=meterLabel></strong><i></i></button></section>
 <section class="box mission"><div class=between><small class=gold id=num></small><small id=day></small></div><h2 id=nameplate></h2><p id=goal></p></section>
@@ -787,6 +850,7 @@ async function travel(u,p){
  await animate((line.length-1)*115,t=>{
  draw()
  let k=t*(line.length-1),i=Math.min(line.length-2,Math.floor(k)),v=k-i,a=line[i],b=line[i+1]
+ if(u.e&&(!visible(a)||!visible(b)))return
  let ax=x(a)*32+32*(x(b)-x(a))*v,ay=y(a)*32+32*(y(b)-y(a))*v
  ctx.save();ctx.translate(Math.round(ax),Math.round(ay)-(u.t?0:Math.round(2*Math.sin(v*Math.PI))))
  troop(u.t,u.e,x(b)==x(a)?(u.e^side):+(x(b)<x(a)));ctx.restore()
@@ -827,7 +891,7 @@ function strip(canvas,u,v,t=0,firing=false){
  ctx.globalAlpha=1
  }}
 async function shot(u,v,hit){
- if(!reduced.matches){
+ if(!reduced.matches&&visible(u.p)&&visible(v.p)){
  let scene=$('cinema')
  scene.hidden=false
  $('caption').textContent=data[u.t][0]+'  →  '+data[v.t][0]
@@ -838,11 +902,65 @@ async function shot(u,v,hit){
  v.hp-=hit;fx={p:v.p,msg:'−'+hit};draw();await sleep(340)
 }
 
+// The day determines weather. Both commanders get the same conditions for a round.
+const climate=[
+ {name:'Mist',icon:'≋',loss:0,slow:0,desc:'Normal movement. Fog hides distant units.'},
+ {name:'Snow',icon:'❄',loss:1,slow:0,desc:'Sight drops by 1. Movement stays normal.'},
+ {name:'Storm',icon:'❄',loss:2,slow:1,desc:'Snowstorm. Sight drops by 2 and movement drops by 1.'},
+ {name:'Clear',icon:'☀',loss:0,slow:0,desc:'Full visibility and normal movement.'}
+]
+const weather=(d=day)=>climate[level===0?3:(d-1)%4]
+const sight=u=>Math.max(2,[3,4,6,3,6,5,4,5,4][u.t]-weather().loss)
+function visible(p,e=0){
+ if(p<0||p>=126)return false
+ if(weather()===climate[3])return true
+ if(dist(p,tiles.indexOf('BR'[side^e]))<=2)return true
+ // Harbour deployment lanes and supply signals are public.
+ if(harbour&&((y(p)===1||y(p)===7)&&tiles[p]==='~')&&y(p)===((side^e)?1:7))return true
+ if(posts.some(q=>q in owners&&Boolean(owners[q])===!e&&dist(q,p)<=2))return true
+ return units.some(u=>u.e===e&&u.hp>0&&dist(u.p,p)<=sight(u))
+}
+function conditions(){
+ const w=weather(),next=weather(day+1),button=$('weather')
+ button.hidden=level===0
+ button.disabled=busy||over
+ button.innerHTML='<span>'+w.icon+' '+w.name+'</span><small>Next · '+next.name+'</small>'
+ button.setAttribute('aria-label','Forecast. '+w.name+' today, '+next.name+' tomorrow')
+ $('signal').hidden=level!==0
+ $('flurry').className=w===climate[2]?'heavy':w===climate[1]?'light':''
+}
+function bulletin(){
+ let days=''
+ for(let i=0;i<4;i++){
+ const w=weather(day+i)
+ days+='<div><b>'+(i?'Day '+(day+i):'Today')+'<br>'+w.icon+' '+w.name+'</b><span>'+w.desc+'</span></div>'
+ }
+ popup('Day '+day+' • Field report','Weather forecast','<div id=forecast>'+days+'</div><p><b>Scout first.</b> Move and fire inside the lit area. Move scouts or helicopters first to reveal targets for the rest of your squad.</p><p>In mist, scouts and helicopters see 6 tiles, bombers and cutters 5, tanks, carriers and frigates 4, Rangers and artillery 3. Sight never drops below 2. Diagonal steps count as two.</p><p>HQ and owned posts reveal 2 tiles. Flags and post ownership are public. Your harbour launch row stays lit. Clear days reveal both armies. Weather changes after both sides play.</p>',[['Back']])
+}
+function fogTile(p){
+ r(0,0,32,32,'#142d52b8')
+ // Broken bands of mist with an illuminated border against explored tiles.
+ for(let j=0;j<3;j++){
+ let k=(p*17+j*7)%21,z=4+(p*13+j*9)%23
+ r(k,z,7,1,'#b7def236');r(k+3,z+2,8,1,'#a0cae327')
+ }
+ for(let q of near(p))if(visible(q)){
+ let a=x(q)-x(p),b=y(q)-y(p)
+ for(let i=0;i<4;i++)r(a>0?31-i:a<0?i:0,b>0?31-i:b<0?i:0,a?1:32,b?1:32,['#a5fafaac','#78daf466','#7bc4ef33','#75c5e81a'][i])
+ }
+}
+
 function draw(){
 use('map');ctx.drawImage(terrain,0,0)
 if(sel&&reach.has(hover))markRoute(route(sel,hover,reach))
 for(let p=0;p<126;p++){
 ctx.save();ctx.translate(x(p)*32,y(p)*32)
+if(!visible(p)){
+ fogTile(p)
+ if(posts.includes(p))post(p)
+ if('BR'.includes(tiles[p]))hq(+(tiles[p]==='R'))
+ ctx.restore();continue
+}
 if(posts.includes(p))post(p)
 let u=at(p),target=sel&&u&&u.e&&attackPos(u).length
 if(reach.has(p)&&!u){
@@ -927,7 +1045,7 @@ function loadTroops(a,b){
  }]])
 }
 function dropOptions(a,p){
- return near(p).filter(q=>(!at(q)||q===a.p)&&tiles[q]!=='~'&&tiles[q]!=='B'&&tiles[q]!=='R')
+ return near(p).filter(q=>visible(q)&&(!at(q)||q===a.p)&&tiles[q]!=='~'&&tiles[q]!=='B'&&tiles[q]!=='R')
 }
 function unload(a,p){
  const choices=[['Cancel'],['Stay aboard',()=>play(a,p)]]
@@ -964,13 +1082,13 @@ function fleetBrief(){
 const prices=[2,5,3,4,5,6,3,4,6]
 const objectives=[
  'Capture the red HQ or defeat all enemies.',
- 'Fly over the river. Take red HQ or clear the map.',
+ 'Scout through fog with your helicopter. Take red HQ or clear the map.',
  'Take red HQ or clear the map. Tap Carrier, then adjacent Rangers to board.',
  'Defend blue HQ through day 5. Red reserves arrive on days 2 and 4.',
  'Claim both posts with Rangers or defeat the red squad.',
  'Take red HQ or clear the tracks. Red reserves arrive on days 2 and 4.']
 function post(p){
- let c=p in owners&&family?((+!owners[p]^side)?'#ff544f':'#2b92fd'):owners[p]?'#2b92fd':'#ffbf32'
+ let c=p in owners?((+!owners[p]^side)?'#ff544f':'#2b92fd'):owners[p]?'#2b92fd':'#ffbf32'
  r(3,7,26,22,ink);r(5,9,22,18,'#4c6383');r(5,10,22,3,white)
  r(8,14,16,13,ink);r(10,16,12,11,c);r(15,16,2,11,ink)
  r(12,1,8,9,ink);r(14,3,4,5,c)
@@ -1022,7 +1140,7 @@ function reserves(){
 
 const threshold=15
 let charge=0,storm=false
-function movement(u){return data[u.t][1]+(storm&&!u.e?2:0)}
+function movement(u){return data[u.t][1]-weather().slow+(storm&&!u.e?2:0)}
 let seenTip=false
 try{seenTip=localStorage.getItem('frost-tip-strike')==='yes'}catch{}
 function dismissTip(){
@@ -1103,6 +1221,7 @@ let d=new Map([[origin,0]]),queue=[origin]
 while(queue.length){
 let p=queue.shift()
 for(let q of near(p)){
+if(!reverse&&!visible(q,u.e))continue
 if(!reverse&&!air(u)&&!(ship(u)&&underpass(q))&&at(q)&&at(q)!=u)continue
 let v=d.get(p)+cost(u,reverse?p:q)
 if(v<=(reverse?999:movement(u))&&v<(d.get(q)??Infinity)){d.set(q,v);queue.push(q)}
@@ -1113,7 +1232,7 @@ if(!reverse&&(air(u)||ship(u))){
  return stops
 }
 return d}
-function can(u,p,q){if(u.t===3&&at(q)&&air(at(q)))return false;let n=dist(p,q);return n>=data[u.t][2]&&n<=data[u.t][3]&&(u.t!=3||u.p==p)}
+function can(u,p,q){if(!visible(q,u.e))return false;if(u.t===3&&at(q)&&air(at(q)))return false;let n=dist(p,q);return n>=data[u.t][2]&&n<=data[u.t][3]&&(u.t!=3||u.p==p)}
 function attackPos(v){return [...reach.keys()].filter(p=>can(sel,p,v.p)).sort((a,b)=>reach.get(a)-reach.get(b))}
 function cover(p){if(posts.includes(p))return 2;return ({f:2,'^':3,B:3,R:3})[tiles[p]]||0}
 function damage(u,v,h=u.hp){return Math.min(v.hp,Math.max(1,Math.round((firepower[u.t][v.t])*h/10)-armour(v)+(storm&&!u.e?1:0)))}
@@ -1126,16 +1245,23 @@ if(canLoad(sel,u))return loadTroops(sel,u)
 if(canLoad(u,sel))return loadTroops(u,sel)
 sel=u&&!u.done&&!u.e&&sel!=u?u:null;reach=sel?paths(sel):new Set();render()}
 function info(p){
-let u=at(p)
+let u=visible(p)?at(p):null
 $('coord').textContent=p>=0?String.fromCharCode(65+x(p))+(y(p)+1)+'  /  '+(posts.includes(p)?'Supply post':harbour&&tiles[p]==='~'?'Sea':land[tiles[p]])+'  +'+cover(p):''
 if(busy||over)return
+if(p>=0&&!visible(p)){$('hint').textContent='Fog • Move closer to scout this tile.';return}
+if(sel&&level!==0&&!u?.e&&sel.t!==6){
+ const r=data[sel.t]
+ $('hint').textContent=r[0]+' · Move '+movement(sel)+' · Sight '+(weather().name==='Clear'?'all':sight(sel))+' · '+(sel.t===3?'Hold to fire ':'Fire ')+r[2]+(r[2]!==r[3]?'–'+r[3]:'')
+ return
+}
 if(sel?.t===6&&!u?.e){
  $('hint').textContent=sel.cargo?'Rangers aboard. Choose a tile to move or unload.':'Tap adjacent ready Rangers to board, or move.'
  return
 }
-$('hint').textContent=u?.e?data[u.t][0]+' • '+u.hp+' HP • Range '+data[u.t][2]+'–'+data[u.t][3]+(sel?(attackPos(u).length?' • Tap to attack':' • Out of reach'):''):sel?data[sel.t][0]+' • Move '+movement(sel)+' • '+(sel.t==3?'Fire 2–4 tiles or move':ship(sel)?'Fire 1–'+data[sel.t][3]+' tiles':air(sel)?'Fly over terrain':'Tap a highlighted tile or enemy'):units.some(v=>!v.done&&!v.e)?'Select a '+colours[side]+' unit to move or attack.':'Squad finished. End your turn.'
+$('hint').textContent=u?.e?data[u.t][0]+' • '+u.hp+' HP • Range '+data[u.t][2]+'–'+data[u.t][3]+(sel?(attackPos(u).length?' • Tap to attack':' • Out of reach'):''):sel?data[sel.t][0]+' • Move '+movement(sel)+' • '+(sel.t==3?'Fire 2–4 tiles or move':ship(sel)?'Fire 1–'+data[sel.t][3]+' tiles':air(sel)?'Fly over terrain':'Tap a highlighted tile or enemy'):units.some(v=>!v.done&&!v.e)?(weather().slow?'Storm · −1 move, −2 sight.':level!==0&&weather().name!=='Clear'?'Scout ahead to reveal enemies.':'Select a '+colours[side]+' unit to move or attack.'):'Squad finished. End your turn.'
 }
 function render(){
+conditions()
 powerUI()
 $('day').textContent='Day '+String(day).padStart(2,'0');$('num').textContent='Mission 0'+(level+1)+' / 06';$('nameplate').textContent=names[level]
 $('goal').textContent=objectives[level]+(level===4?' '+owned()+'/2 held.':'')
@@ -1144,7 +1270,7 @@ $('supply').disabled=busy||over
 $('supply').textContent='▣ '+supplies
 let team=units.filter(u=>!u.e)
 $('ready').textContent=team.filter(u=>!u.done).length+' ready'
-$('turn').innerHTML=icon('M5 22V3H19L16 8L19 13H5')+(busy?'Enemy turn':'Your turn')+' &nbsp; / &nbsp; '+units.filter(u=>u.e).length+' enemies'
+$('turn').innerHTML=icon('M5 22V3H19L16 8L19 13H5')+(busy?'Enemy turn':'Your turn')+' &nbsp; / &nbsp; '+units.filter(u=>u.e&&visible(u.p)).length+' spotted'
 $('turn').style.color=busy?'#ff9991':'#91ecff'
 $('end').disabled=busy||over;$('reset').disabled=$('help').disabled=busy
 $('list').replaceChildren()
@@ -1165,7 +1291,7 @@ $('tag').textContent=tag;$('heading').textContent=title;$('copy').innerHTML=html
 for(let [label,fn] of buttons){let b=document.createElement('button');b.textContent=label;b.className=fn&&label!='Change tile'?'primary':'';b.onclick=()=>{$('modal').close();if(fn)fn()};$('actions').append(b)}
 $('modal').oncancel=e=>{if(locked)e.preventDefault()};$('modal').showModal();$('copy').scrollTop=0
 }
-function manual(){if(busy)return;if(family)return popup('Pass & play',harbour?'Frost Harbour':'Twin Pines','<p>Choose a unit of your colour. Tap a dotted tile to move or a marked rival to move and fire. Artillery fires 2–4 tiles while stationary.</p><p>Rangers capture flags and supply posts. From day two, earn one crate plus one per post each turn. Use the gold counter for repairs and recruits.</p><p>End your turn and hand over the phone. Both players see the whole map. Take the enemy HQ or defeat all opposing units to score a point.</p>',[['Back'],['Unit guide',fleetBrief]]);popup('Commander Fay','Field manual',`<p><b>First turn</b> · Tap a blue unit, then a dotted tile to move. To move and fire together, tap a marked enemy directly. End your turn when you’re ready.</p><p><b>Win</b> by completing the mission goal or defeating all enemies. Guard your own HQ. Only Rangers can take a flag. On Signal Run, seize both posts instead of the flag.</p><p><b>Blizzard Strike</b> charges with damage dealt. Tap the meter under Jamie to boost movement and attacks for one turn.</p><p><b>Supplies</b> unlock after Pine Pass. Tap the gold crate counter to repair units or replace losses. Earn one crate each morning plus one per blue post. End a Ranger action on a post to claim it. Tap the circular arrow to replay missions.</p><p>Tap the same unit again to hold position. Tap an empty unmarked tile to cancel.</p><p><b>Rangers</b> capture HQs and cross mountains. <b>Tanks</b> break armour. <b>Scouts</b> hunt infantry. <b>Artillery</b> fires 2–4 tiles away only if stationary.</p><p>Survivors return adjacent fire, except artillery. Forests cost 2 movement and block 2 damage. Mountains cost 3 and block 3. HQs block 3 and heal their own troops by 3 each morning.</p><p>Progress saves automatically when browser storage is available. Merry Christmas, Jamie!</p>`,[['Back'],['Unit guide',fleetBrief]])}
+function manual(){if(busy)return;if(family)return popup('Pass & play',harbour?'Frost Harbour':'Twin Pines','<p>Choose a unit of your colour. Tap a dotted tile to move or a marked rival to move and fire. Artillery fires 2–4 tiles while stationary.</p><p>Rangers capture flags and supply posts. From day two, earn one crate plus one per post each turn. Use the gold counter for repairs and recruits.</p><p>End your turn and hand over the phone. Fog hides distant units. Tap the weather for a forecast. Scouts and helicopters have the best sight. Take the enemy HQ or defeat all opposing units to score a point.</p>',[['Back'],['Unit guide',fleetBrief]]);popup('Commander Fay','Field manual',`<p><b>First turn</b> · Tap a blue unit, then a dotted tile to move. To move and fire together, tap a marked enemy directly. End your turn when you’re ready.</p><p><b>Win</b> by completing the mission goal or defeating all enemies. Guard your own HQ. Only Rangers can take a flag. On Signal Run, seize both posts instead of the flag.</p><p><b>Fog</b> starts in Split River. Scout ahead to light the map. Tap the weather below the map to see the next three days. Snowstorms reduce movement by 1 and sight by 2.</p><p><b>Blizzard Strike</b> charges with damage dealt. Tap the meter under Jamie to boost movement and attacks for one turn.</p><p><b>Supplies</b> unlock after Pine Pass. Tap the gold crate counter to repair units or replace losses. Earn one crate each morning plus one per blue post. End a Ranger action on a post to claim it. Tap the circular arrow to replay missions.</p><p>Tap the same unit again to hold position. Tap an empty unmarked tile to cancel.</p><p><b>Rangers</b> capture HQs and cross mountains. <b>Tanks</b> break armour. <b>Scouts</b> hunt infantry. <b>Artillery</b> fires 2–4 tiles away only if stationary.</p><p>Survivors return adjacent fire, except artillery. Forests cost 2 movement and block 2 damage. Mountains cost 3 and block 3. HQs block 3 and heal their own troops by 3 each morning.</p><p>Progress saves automatically when browser storage is available. Merry Christmas, Jamie!</p>`,[['Back'],['Unit guide',fleetBrief]])}
 function restart(){
 if(busy)return
 if(harbour&&!family)return popup('Frost Harbour','Battle menu','<p>Return to the title to save this battle for later, or restart from day one.</p>',[['Cancel'],['Title',()=>location.reload()],['Restart',()=>openPort()]])
@@ -1184,7 +1310,9 @@ $('map').onpointerleave=()=>{hover=-1;info(-1);draw()}
 onkeydown=e=>{if($('opening').hidden&&e.key=='Escape'&&!$('modal').open)choose(null)}
 $('map').onclick=e=>{
 if(busy||over)return
-let p=point(e),u=at(p);hover=p;info(p)
+let p=point(e);hover=p;info(p)
+if(!visible(p))return
+let u=at(p)
 if(canLoad(sel,u))return loadTroops(sel,u)
 if(canLoad(u,sel))return loadTroops(u,sel)
 if(sel?.cargo&&reach.has(p))return unload(sel,p)
@@ -1216,7 +1344,7 @@ if(u.hp>0&&captured(u,p))return endBattle(!u.e)
 if(!units.some(a=>!a.e))return endBattle(false)
 if(!units.some(a=>a.e)||(level===4&&owned()===2))return endBattle(true)
 }
-async function play(a,p,u){busy=true;powerUI();$('reset').disabled=$('help').disabled=true;sel=null;reach.clear();$('end').disabled=true;$('hint').textContent='Orders received';await act(a,p,u);if(!over){busy=false;render();save()}}
+async function play(a,p,u){busy=true;conditions();powerUI();$('reset').disabled=$('help').disabled=true;sel=null;reach.clear();$('end').disabled=true;$('hint').textContent='Orders received';await act(a,p,u);if(!over){busy=false;render();save()}}
 function finish(){if(busy||over)return
 if(units.some(u=>!u.e&&!u.done))popup('Orders','End your turn?','<p>Some units can still act.</p>',[['Cancel'],['End turn',enemy]])
 else enemy()}
@@ -1226,7 +1354,8 @@ storm=false
 busy=true;sel=null;reach.clear();hover=-1;$('hint').textContent='Red squad is moving…';render()
 for(let u of units.filter(a=>a.e)){
 let options=paths(u),best=-Infinity,move,target
-let goals=units.filter(v=>!v.e).map(v=>v.p)
+let goals=units.filter(v=>!v.e&&visible(v.p,1)).map(v=>v.p)
+if(!goals.length)goals.push(tiles.indexOf('B'))
 if(ship(u))goals=goals.map(q=>{let closest=u.p;for(let i=0;i<126;i++)if(tiles[i]==='~'&&dist(i,q)<dist(closest,q))closest=i;return closest})
 if(!u.t)goals.push(tiles.indexOf('B'),...posts.filter(p=>owners[p]))
 let fields=goals.map(q=>paths(u,q,true))
@@ -1401,5 +1530,129 @@ begin.onclick=()=>{
 document.addEventListener('keydown',e=>{
  if(!$('modal').open&&!e.target.closest('button')&&!$('opening').hidden&&e.key==='Enter'&&!e.repeat){e.preventDefault();begin.click()}
 })
+
+const standalone=!!navigator.standalone||matchMedia('(display-mode: standalone)').matches
+const hosted=/^https?:$/.test(location.protocol)
+const supportsOffline=hosted&&isSecureContext&&'serviceWorker' in navigator
+let statusMessage=supportsOffline?'Preparing offline play…':hosted?'Offline setup needs HTTPS and service workers.':'Playing from a local file'
+let cached=false
+function announce(message,ok=false){
+ statusMessage=message;cached=ok
+ if($('availability')){
+  $('availability').textContent=message
+  $('availability').classList.toggle('ready',ok)
+ }
+}
+async function verifyCache(){
+ if(!supportsOffline)return
+ try{
+  const registration=await navigator.serviceWorker.ready
+  const channel=new MessageChannel()
+  const timer=setTimeout(()=>announce('Open online to check offline setup.'),8000)
+  channel.port1.onmessage=e=>{
+   clearTimeout(timer)
+   announce(e.data?'Ready offline':'Offline files missing. Reopen online.',e.data)
+   channel.port1.close()
+  }
+  registration.active.postMessage('status',[channel.port2])
+ }catch{announce('Offline setup unavailable. Try again online.')}
+}
+if(supportsOffline){
+ navigator.serviceWorker.addEventListener('controllerchange',verifyCache)
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>{
+  if(reg.installing)reg.installing.addEventListener('statechange',e=>{
+   if(e.target.state==='redundant'&&!reg.active)announce('Download incomplete. Reopen online.')
+  })
+  verifyCache()
+ }).catch(()=>navigator.serviceWorker.controller?verifyCache():announce('Offline setup failed. Reopen online.'))
+}
+$('installTools').innerHTML=icon('M12 3V14M7 8L12 3L17 8M6 11H3V21H21V11H18')+(standalone?'Offline & saves':'Install & saves')
+const slots=['frostline-jf-v1','frost-medals',harbourKey,key,'frost-tip-strike']
+function appOptions(){
+ const instructions=standalone?'Open this app online once. When it says <b>Ready offline</b>, you can play without a connection.':hosted?'On iPhone, use Safari’s <b>Share → Add to Home Screen</b>. Enable <b>Open as Web App</b> if shown, then tap Add. Launch Frostline from the new icon while online. On Android, choose Install app in Chrome’s menu.':'Install from the hosted HTTPS link. The downloaded HTML file works on its own.'
+ popup('Frostline • Christmas edition',standalone?'Offline & saves':'Install & saves',
+ '<div role=status id=availability></div><p>'+instructions+'</p><p><b>Move your progress</b><br>Safari and the installed app may save separately. Export a backup here, then import it in the other copy.</p><div id=transfer><button id=exportGame onclick="exportFile()">Export save</button><button id=importGame onclick="chooseFile()">Import save</button></div><p class=note id=result>Backups include the campaign, best scores, harbour and family games. Saves stay on this device unless you share the file.</p>',[['Back']])
+ announce(statusMessage,cached)
+ if(navigator.serviceWorker?.controller)verifyCache()
+}
+function readSlots(){return slots.map(k=>localStorage.getItem(k))}
+function exportFile(){
+ try{
+ const saved=readSlots()
+ const url=URL.createObjectURL(new Blob([JSON.stringify({format:'frostline-1',saved})],{type:'application/json'}))
+ const a=document.createElement('a')
+ a.download='Frostline-save.json';a.href=url
+ $('copy').append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+ $('result').textContent='Keep Frostline-save.json in Files or Downloads. If a preview opens, use Share → Save to Files.'
+ }catch{$('result').textContent='Could not export. Check that browser storage is available.'}
+}
+function validateBackup(file){
+ const require=ok=>{if(!ok)throw Error('Invalid save')}
+ const num=(n,max=1000000,min=0)=>Number.isInteger(n)&&n>=min&&n<=max
+ const record=x=>x&&Object.getPrototypeOf(x)===Object.prototype
+ const pair=x=>Array.isArray(x)&&x.length===2&&x.every(n=>num(n))
+ const battle=(v,board)=>{
+  require(record(v)&&num(v.day,1000000,1)&&Array.isArray(v.units)&&v.units.length>1&&v.units.length<=32)
+  const occupied=new Set()
+  for(const u of v.units){
+   require(record(u)&&num(u.p,125)&&!occupied.has(u.p)&&num(u.e,1)&&num(u.t,data.length-1)&&num(u.hp,10,1)&&typeof u.done==='boolean')
+   occupied.add(u.p)
+   require(air(u)||(ship(u)?board[u.p]==='~':board[u.p]!=='~'&&(!u.t||board[u.p]!=='^')))
+   require(u.cargo===undefined||u.t===6&&num(u.cargo,10,1))
+  }
+  require(v.units.some(a=>a.e)&&v.units.some(a=>!a.e))
+  require(v.owners===undefined||record(v.owners)&&Object.entries(v.owners).every(([p,val])=>num(+p,125)&&typeof val==='boolean'))
+  require(v.supplies===undefined||num(v.supplies))
+  require(v.charge===undefined||num(v.charge,threshold))
+  require(v.storm===undefined||typeof v.storm==='boolean')
+ }
+ require(file?.format==='frostline-1'&&Array.isArray(file.saved)&&file.saved.length===slots.length)
+ require(file.saved.every(v=>v===null||typeof v==='string'))
+ const [campaign,medals,port,fam,tip]=file.saved.map(s=>s===null?null:s==='yes'?'yes':JSON.parse(s))
+ if(file.saved[0]!==null){
+  require(record(campaign)&&num(campaign.level,maps.length-1))
+  if(campaign.units!==undefined)battle(campaign,maps[campaign.level].join(''))
+ }
+ if(file.saved[1]!==null)require(record(medals)&&Object.entries(medals).every(([k,n])=>num(+k,maps.length-1)&&num(n)))
+ if(file.saved[2]!==null)battle(port,harbourMap)
+ if(file.saved[3]!==null){
+  require(record(fam)&&pair(fam.score))
+  if(fam.match!=null){
+   const m=fam.match
+   require(num(m.side,1)&&pair(m.bank)&&(m.harbour===undefined||typeof m.harbour==='boolean'))
+   battle(m,m.harbour?harbourMap:arena)
+  }
+ }
+ require(tip===null||tip==='yes')
+ return file.saved
+}
+function writeSlots(values){
+ values.forEach((v,i)=>v===null?localStorage.removeItem(slots[i]):localStorage.setItem(slots[i],v))
+}
+function restore(values){
+ try{
+  const old=readSlots()
+  try{writeSlots(values)}catch(e){writeSlots(old);throw e}
+  location.reload()
+ }catch{popup('Save transfer','Import failed','<p>Check that your browser allows local storage.</p>',[['Back',appOptions]])}
+}
+function chooseFile(){
+ const input=document.createElement('input')
+ input.type='file';input.hidden=true
+ $('copy').append(input)
+ input.onchange=async()=>{
+  const file=input.files[0]
+  if(!file)return
+  try{
+   if(file.size>128000)throw Error()
+   const values=validateBackup(JSON.parse(await file.text()))
+   if(!input.isConnected)return
+   $('modal').close()
+   popup('Save transfer','Replace local progress?','<p>This replaces all local campaign, harbour and family saves, including scores. Empty slots in the backup clear those slots here.</p>',[['Cancel',appOptions],['Import',()=>restore(values)]])
+  }catch{if($('result'))$('result').textContent='Invalid Frostline save. Your progress is unchanged.'}
+ }
+ input.click()
+}
 
 </script></html>
