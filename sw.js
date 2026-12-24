@@ -1,5 +1,5 @@
 const prefix='frostline:'+self.registration.scope+':'
-const current=prefix+'95354df4e4ca0441'
+const current=prefix+'f8d7a2c219cb736f'
 const path=file=>new URL(file,self.registration.scope).href
 const shell=['index.html','app.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable.png'].map(path)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
